@@ -1,0 +1,25 @@
+{
+    "name": "eat-26/eat-26-skin",
+    "description": "Official Site Widget Skin over PHP Item Answers and Summaries",
+    "type": "wordpress-plugin",
+    "require": {
+        "php": ">=7.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Eat26Skin\\": "includes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Eat26Skin\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l"
+    }
+}
