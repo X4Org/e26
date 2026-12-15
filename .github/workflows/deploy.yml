@@ -1,0 +1,38 @@
+name: Deploy plugin to eat-26.com
+
+on:
+  push:
+    branches: [main]
+    paths: ["eat-26-skin/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-eat-26-skin
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload eat-26-skin over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASS }}
+          protocol: ftps
+          local-dir: ./eat-26-skin/
+          # The FTP account is rooted at wp-content/plugins/eat-26-skin
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.DS_Store
+            tests/**
+            vendor/**
+            .phpunit.cache/**
+            composer.json
+            composer.lock
+            phpunit.xml
