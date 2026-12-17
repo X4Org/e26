@@ -95,7 +95,7 @@ final class Plugin
             return;
         }
         wp_enqueue_style('eat26-skin-admin', plugins_url('assets/admin.css', EAT26_SKIN_FILE), [], '1.0.1');
-        wp_enqueue_script('eat26-skin-admin', plugins_url('assets/admin.js', EAT26_SKIN_FILE), [], '1.0.1', true);
+        wp_enqueue_script('eat26-skin-admin', plugins_url('assets/admin.js', EAT26_SKIN_FILE), [], '1.0.2', true);
         wp_localize_script('eat26-skin-admin', 'Eat26SkinAdmin', [
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('eat26_skin_admin'),

@@ -83,7 +83,11 @@ final class WpdbStore implements Store
             $sql .= ' AND YEAR(t.test_date) = %d';
             $params[] = $year;
         }
-        $sql .= " ORDER BY t.{$orderBy} {$direction} LIMIT %d OFFSET %d";
+        $sql .= " ORDER BY t.{$orderBy} {$direction}";
+        if ($orderBy !== 'id') {
+            $sql .= ", t.id {$direction}";
+        }
+        $sql .= ' LIMIT %d OFFSET %d';
         $params[] = $limit;
         $params[] = $offset;
 

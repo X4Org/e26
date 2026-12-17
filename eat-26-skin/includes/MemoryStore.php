@@ -115,8 +115,8 @@ final class MemoryStore implements Store
         }
 
         usort($rows, static function (array $a, array $b) use ($orderBy, $direction): int {
-            $left = $a[$orderBy] ?? null;
-            $right = $b[$orderBy] ?? null;
+            $left = [$a[$orderBy] ?? null, $a['id'] ?? null];
+            $right = [$b[$orderBy] ?? null, $b['id'] ?? null];
             if ($left == $right) {
                 return 0;
             }

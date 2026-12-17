@@ -77,7 +77,7 @@ final class AdminQuery
     public function csv(string $testType, ?int $year): string
     {
         $testType = $testType === 'eat40' ? 'eat40' : 'eat26';
-        $rows = $this->store->listJoined($testType, 'id', 'DESC', 0, PHP_INT_MAX, $year);
+        $rows = $this->store->listJoined($testType, 'test_date', 'DESC', 0, PHP_INT_MAX, $year);
         if ($rows === []) {
             return '';
         }

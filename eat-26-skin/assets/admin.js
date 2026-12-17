@@ -3,7 +3,7 @@
 
     var state = {
         bucket: "eat26",
-        orderBy: "id",
+        orderBy: "test_date",
         offset: 0,
         pageSize: 20,
     };
@@ -178,7 +178,7 @@
             });
             button.classList.add("is-active");
             state.bucket = button.getAttribute("data-bucket");
-            state.orderBy = "id";
+            state.orderBy = state.bucket === "perm" ? "id" : "test_date";
             state.offset = 0;
             load();
         });
