@@ -79,8 +79,8 @@ final class Plugin
     public function registerAdmin(): void
     {
         add_menu_page(
-            'EAT-26 Skin Results',
-            'EAT-26 Skin Results',
+            'EAT-26 Results',
+            'EAT-26 Results',
             'manage_options',
             'eat-26-skin-results',
             [$this, 'renderAdmin'],
@@ -108,7 +108,7 @@ final class Plugin
             wp_die(esc_html__('You do not have sufficient permissions to access this page.'));
         }
         echo '<div class="wrap eat26-skin-admin">';
-        echo '<h1>EAT-26 Skin Results</h1>';
+        echo '<h1>EAT-26 Results</h1>';
         echo '<ul class="eat26-skin-tabs">';
         echo '<li><button type="button" data-bucket="eat26">EAT-26</button></li>';
         echo '<li><button type="button" data-bucket="eat40">EAT-40</button></li>';
